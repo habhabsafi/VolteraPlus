@@ -25,6 +25,7 @@ npm install
 npm run dev     # http://localhost:3000
 ```
 
+The root URL redirects to `/book-appointment`; the marketing homepage is available at `/home`.
 Requires Node 20+. Set `BASE_URL` (e.g. `https://www.volteraplus.ca`) in production for canonical URLs and the sitemap.
 
 ## Tests and pull requests
@@ -53,4 +54,4 @@ Initial content is seeded only when its corresponding table is empty. Existing d
 - `views/`: EJS pages; `views/partials/`: header, footer, cards, forms
 - `public/`: CSS, client JS, and images
 
-Manage products and their categories at `/admin/products`, and review submissions at `/admin/product-quotes`. The homepage features the first three published products in catalog order above the blog section. Customers browse `/products`, search product titles, descriptions, details, categories, and tags, and filter/paginate the results at 12 products per page. Product cards let customers toggle products in the browser-local quote cart and choose quantities before submitting their contact details. Product photos use the database-backed media store; submitted requests and product snapshots are stored in MySQL. There is no purchase or payment flow. These features sit alongside the existing service, team, blog, review, and site settings administration.
+Manage products and their categories at `/admin/products`, and review submissions at `/admin/product-quotes`. The marketing homepage at `/home` features the first three published products in catalog order above the blog section. Customers browse `/products`, search product titles, descriptions, details, categories, and tags, and filter/paginate the results at 12 products per page. Product cards let customers toggle products in the browser-local quote cart and choose quantities before submitting their contact details. Product photos use the database-backed media store; submitted requests and product snapshots are stored in MySQL. There is no purchase or payment flow. These features sit alongside the existing service, team, blog, review, and site settings administration.

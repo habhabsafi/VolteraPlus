@@ -74,7 +74,9 @@ app.use("/", products.createRouter({ ...productOptions, productStore: contentSto
 
 const wrap = (fn) => (req, res, next) => fn(req, res, next).catch(next);
 
-app.get("/", wrap(async (req, res) => {
+app.get("/", (req, res) => res.redirect(302, "/book-appointment"));
+
+app.get("/home", wrap(async (req, res) => {
   const [electric, general, handy, reviews, posts, allServices, productResult] = await Promise.all([
     contentStore.getFeaturedServices("electric"),
     contentStore.getFeaturedServices("general-contractor"),
@@ -141,7 +143,7 @@ app.get("/contact", wrap(async (req, res) => {
 }));
 
 // Redirect legacy .html URLs
-const legacy = { "index.html": "/", "about.html": "/about", "services.html": "/services", "reviews.html": "/reviews", "blog.html": "/blog", "contact.html": "/contact" };
+const legacy = { "index.html": "/home", "about.html": "/about", "services.html": "/services", "reviews.html": "/reviews", "blog.html": "/blog", "contact.html": "/contact" };
 app.get("/:file.html", (req, res, next) => {
   const to = legacy[`${req.params.file}.html`];
   if (to) return res.redirect(301, to);
@@ -159,7 +161,7 @@ app.get("/sitemap.xml", wrap(async (req, res) => {
     contentStore.getPosts(),
     contentStore.getProductSlugs(),
   ]);
-  const urls = ["/", "/about", "/services", "/products", "/book-appointment", "/reviews", "/blog", "/contact", ...services.map((s) => `/services/${s.id}`), ...posts.map((p) => `/blog/${p.id}`), ...productSlugs.map((slug) => `/products/${slug}`)];
+  const urls = ["/home", "/about", "/services", "/products", "/book-appointment", "/reviews", "/blog", "/contact", ...services.map((s) => `/services/${s.id}`), ...posts.map((p) => `/blog/${p.id}`), ...productSlugs.map((slug) => `/products/${slug}`)];
   res.type("application/xml").send(
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
       urls.map((u) => `  <url><loc>${res.locals.baseUrl}${u}</loc></url>`).join("\n") + `\n</urlset>\n`);

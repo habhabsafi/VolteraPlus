@@ -1,1 +1,7 @@
-<a class="svc" href="/services/<%= s.id %>"><img src="<%= imgUrl(s.img) %>" alt="<%= s.name %>" loading="lazy"><div class="label"><h3><%= s.name %></h3><p><%= s.short %></p></div></a>
+<a class="svc" href="/services/<%= s.id %>">
+  <img src="<%= imgUrl(s.img) %>" alt="<%= s.name %>" loading="lazy">
+  <div class="label">
+    <span class="svc-icon" aria-hidden="true"><% if (s.cat === 'electric') { %>&#9889;<% } else if (s.cat === 'general-contractor') { %>&#8962;<% } else { %>&#9874;<% } %></span>
+    <div class="svc-copy"><h3><%= s.name %></h3><p><%= s.short %></p><span class="svc-more">View Service <span aria-hidden="true">&rarr;</span></span></div>
+  </div>
+</a>
