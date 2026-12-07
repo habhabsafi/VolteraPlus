@@ -1,10 +1,40 @@
 <%- include('partials/head') %>
 <section class="hero"><div class="container"><div class="inner">
-  <h1>Certified. <em>Red Seal.</em> Licensed. Trusted.</h1>
-  <p>Electrical, general contracting and handy man services for homes and businesses. Quality work, trusted service, building a better tomorrow.</p>
-  <div class="btns"><a class="btn btn-gold" href="/contact">Get a Free Estimate</a><a class="btn btn-outline" href="/about">Learn More</a></div>
-  <div class="hero-badges"><img src="/images/red-seal.png" alt="Canada Interprovincial Red Seal certified"><div><strong>24/7 Emergency Service</strong>Quality service you can trust</div></div>
+  <h1>Building. Renovating.<br>Maintaining.</h1>
+  <p class="hero-lead">One Company. Complete Property Solutions.</p>
+  <ul class="hero-proof" aria-label="Why choose Voltera Plus">
+    <li>Quality Work</li><li>Reliable Service</li><li>Free Estimates</li>
+  </ul>
+  <div class="btns">
+    <a class="btn btn-gold" href="/book-appointment"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg> Book an Appointment</a>
+    <a class="btn btn-outline" href="/contact"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h8"></path></svg> Get a Free Estimate</a>
+    <a class="btn btn-outline hero-call" href="tel:+1<%= site.phone.replace(/\D/g, '') %>"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.58 2.8.7a2 2 0 0 1 1.73 2.03z"></path></svg> Call Now</a>
+  </div>
 </div></div></section>
+
+<section class="section home-service-categories"><div class="container">
+  <h2 class="center section-title">Our Services</h2>
+  <div class="service-category-grid">
+    <a class="service-category-card" href="/services#electric">
+      <img src="/images/panel.jpg" alt="Electrical panel and wiring" loading="lazy">
+      <div class="service-category-content"><span class="service-category-icon" aria-hidden="true">&#9889;</span><div>
+        <h3>Electrical Services</h3><p>Electrical installations, upgrades, repairs, lighting and more.</p><span class="service-category-link">Explore Services <span aria-hidden="true">&rarr;</span></span>
+      </div></div>
+    </a>
+    <a class="service-category-card" href="/services#general-contractor">
+      <img src="/images/reno.jpg" alt="Completed home renovation" loading="lazy">
+      <div class="service-category-content"><span class="service-category-icon" aria-hidden="true">&#8962;</span><div>
+        <h3>General Contracting</h3><p>Home renovations, kitchens, bathrooms, basements and more.</p><span class="service-category-link">Explore Services <span aria-hidden="true">&rarr;</span></span>
+      </div></div>
+    </a>
+    <a class="service-category-card" href="/services#handyman">
+      <img src="/images/repairs.jpg" alt="Tools ready for home repairs" loading="lazy">
+      <div class="service-category-content"><span class="service-category-icon" aria-hidden="true">&#9874;</span><div>
+        <h3>Handyman Services</h3><p>Repairs, installations, painting, assembly and general improvements.</p><span class="service-category-link">Explore Services <span aria-hidden="true">&rarr;</span></span>
+      </div></div>
+    </a>
+  </div>
+</div></section>
 
 <section class="section"><div class="container grid grid-3">
   <div class="feature"><div class="ico">&#9733;</div><h3>Safe. Reliable. Professional.</h3><p>Red Seal certified work done to code, with safety on every job.</p></div>

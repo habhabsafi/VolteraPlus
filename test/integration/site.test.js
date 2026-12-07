@@ -164,12 +164,14 @@ test("home page renders through the HTTP stack with security headers", async () 
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-security-policy"), /default-src 'self'/);
   assert.match(html, /<title>Voltera Plus \| Electrical, general contracting and handy man Services<\/title>/);
-  assert.match(html, /Certified\. <em>Red Seal\.<\/em> Licensed\. Trusted\./);
+  assert.match(html, /Building\. Renovating\.<br>Maintaining\./);
   assert.match(html, /hello@example\.test/);
   assert.match(html, /class="nav-icon cart-nav[^"]*" aria-label="Quote cart" title="Quote cart"/);
   assert.match(html, /id="quoteCartCount" aria-hidden="true">0<\/span>/);
-  assert.match(html, /class="nav-icon phone-nav" aria-label="Call 613-555-0100" title="Call 613-555-0100"/);
+  assert.match(html, /class="header-contact-link phone-nav" href="tel:\+16135550100" aria-label="Call 613-555-0100" title="Call 613-555-0100"/);
   assert.match(html, /id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"/);
+  assert.match(html, /class="mobile-action-bar" aria-label="Quick actions"/);
+  assert.match(html, /href="sms:\+16135550100" aria-label="Text Voltera Plus"/);
   assert.match(html, /role="group" aria-label="Choose language"/);
   assert.match(html, /data-language="en" aria-label="English" aria-pressed="true">EN/);
   assert.match(html, /data-language="fr" aria-label="French" aria-pressed="false">FR/);
