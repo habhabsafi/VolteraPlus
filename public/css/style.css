@@ -470,6 +470,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--logo-gold); out
 .nav-links > a:not(.btn):not(.nav-icon) { display: inline-flex; align-items: center; min-height: 54px; border-bottom: 3px solid transparent; }
 .nav-links > a:not(.btn):not(.nav-icon):hover, .nav-links > a:not(.btn):not(.nav-icon).active { color: var(--white); border-bottom-color: var(--brand-red); }
 .header-book { display: inline-flex; align-items: center; justify-content: center; gap: 9px; margin-left: auto; padding: 10px 18px; white-space: nowrap; }
+.nav-links .header-book, .nav-links .header-book:hover, .nav-links .header-book.active { color: var(--white); }
 .header-book svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .nav-links .nav-icon { width: 42px; height: 42px; border-color: #44454a; flex: none; }
 .nav-links .nav-icon:hover, .nav-links .nav-icon.active { color: var(--white); border-color: var(--brand-red); background: rgba(208,16,47,.16); }
