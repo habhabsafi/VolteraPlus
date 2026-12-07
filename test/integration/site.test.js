@@ -157,14 +157,24 @@ test.after(async () => {
   await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
 });
 
-test("home page renders through the HTTP stack with security headers", async () => {
-  const response = await fetch(baseUrl);
+test("the root route opens booking and the marketing homepage stays available", async () => {
+  const rootResponse = await fetch(baseUrl, { redirect: "manual" });
+  assert.equal(rootResponse.status, 302);
+  assert.equal(rootResponse.headers.get("location"), "/book-appointment");
+
+  const defaultLanding = await fetch(baseUrl);
+  assert.equal(defaultLanding.url, `${baseUrl}/book-appointment`);
+  assert.match(await defaultLanding.text(), /<title>Book an Appointment \| Voltera Plus<\/title>/);
+
+  const response = await fetch(`${baseUrl}/home`);
   const html = await response.text();
 
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-security-policy"), /default-src 'self'/);
   assert.match(html, /<title>Voltera Plus \| Electrical, general contracting and handy man Services<\/title>/);
   assert.match(html, /Building\. Renovating\.<br>Maintaining\./);
+  assert.match(html, /<a href="\/home" class="brand">/);
+  assert.match(html, /<a href="\/home" class="active">Home<\/a>/);
   assert.match(html, /hello@example\.test/);
   assert.match(html, /class="nav-icon cart-nav[^"]*" aria-label="Quote cart" title="Quote cart"/);
   assert.match(html, /id="quoteCartCount" aria-hidden="true">0<\/span>/);
@@ -214,6 +224,10 @@ test("public pages render and legacy URLs redirect permanently", async () => {
   const redirect = await fetch(`${baseUrl}/about.html`, { redirect: "manual" });
   assert.equal(redirect.status, 301);
   assert.equal(redirect.headers.get("location"), "/about");
+
+  const legacyHome = await fetch(`${baseUrl}/index.html`, { redirect: "manual" });
+  assert.equal(legacyHome.status, 301);
+  assert.equal(legacyHome.headers.get("location"), "/home");
 });
 
 test("service and article detail pages render populated content", async () => {
@@ -487,6 +501,8 @@ test("robots and sitemap expose expected public routes", async () => {
   const sitemapBody = await sitemap.text();
   assert.equal(sitemap.status, 200);
   assert.match(sitemap.headers.get("content-type"), /application\/xml/);
+  assert.match(sitemapBody, /<loc>http:\/\/127\.0\.0\.1:\d+\/home<\/loc>/);
+  assert.doesNotMatch(sitemapBody, /<loc>http:\/\/127\.0\.0\.1:\d+\/<\/loc>/);
   assert.match(sitemapBody, /<loc>http:\/\/127\.0\.0\.1:\d+\/book-appointment<\/loc>/);
   assert.match(sitemapBody, /<loc>http:\/\/127\.0\.0\.1:\d+\/services\/test-service<\/loc>/);
   assert.match(sitemapBody, /<loc>http:\/\/127\.0\.0\.1:\d+\/blog\/101<\/loc>/);
